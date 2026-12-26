@@ -36,15 +36,49 @@ $firewall->run();
 
 Mỗi thuộc tính có một cặp `get_*()` và `set_*()`. Chỉ cần gọi setter cho các giá trị muốn thay đổi.
 
-| Thuộc tính | Kiểu | Mặc định | Ý nghĩa |
-| --- | --- | --- | --- |
-| `domains` | `array` | `[]` | Danh sách tên miền được phép gửi POST xác nhận. Cần đặt danh sách này để xác nhận thành công. |
-| `second_layer` | `bool` | `true` | Bật kiểm tra các request liên tiếp. Giới hạn theo phút vẫn áp dụng khi tắt. |
-| `wait_time` | `int` | `20` | Thời gian chờ khi vượt ngưỡng request liên tiếp, tính bằng giây. |
-| `penalty_allow` | `int` | `5` | Ngưỡng đếm request liên tiếp trước khi yêu cầu chờ. |
-| `request_to_block_in_min` | `int` | `200` | Số request trong một phút khiến phiên bị khóa trong 24 giờ. |
-| `wait_allow` | `int` | `3000` | Thời gian chờ trước khi gửi biểu mẫu xác nhận, tính bằng mili giây. |
-| `excludes` | `array` | Danh sách bot có sẵn | Các chuỗi User-Agent dùng để nhận diện bot được bỏ qua khi chưa có cookie kiểm tra. |
+### `domains`
+
+- Kiểu dữ liệu: `array`
+- Mặc định: `[]`
+- Danh sách tên miền được phép gửi POST xác nhận. Cần đặt danh sách này để xác nhận thành công.
+
+### `second_layer`
+
+- Kiểu dữ liệu: `bool`
+- Mặc định: `true`
+- Bật kiểm tra các request liên tiếp. Giới hạn theo phút vẫn áp dụng khi tắt.
+
+### `wait_time`
+
+- Kiểu dữ liệu: `int`
+- Mặc định: `20`
+- Thời gian chờ khi vượt ngưỡng request liên tiếp, tính bằng giây.
+
+### `penalty_allow`
+
+- Kiểu dữ liệu: `int`
+- Mặc định: `5`
+- Ngưỡng đếm request liên tiếp trước khi yêu cầu chờ.
+
+### `request_to_block_in_min`
+
+- Kiểu dữ liệu: `int`
+- Mặc định: `200`
+- Số request trong một phút khiến phiên bị khóa trong 24 giờ.
+
+### `wait_allow`
+
+- Kiểu dữ liệu: `int`
+- Mặc định: `3000`
+- Thời gian chờ trước khi gửi biểu mẫu xác nhận, tính bằng mili giây.
+
+### `excludes`
+
+- Kiểu dữ liệu: `array`
+- Mặc định: danh sách bot có sẵn
+- Các chuỗi User-Agent dùng để nhận diện bot được bỏ qua khi chưa có cookie kiểm tra.
+
+## Ví dụ tùy chỉnh
 
 Ví dụ thay đổi thời gian chờ và thêm một bot vào danh sách mặc định trước khi gọi `run()`.
 
@@ -58,5 +92,3 @@ $firewall->set_excludes($excludes);
 ```
 
 `set_excludes()` thay thế toàn bộ danh sách. Truyền `[]` để không loại trừ bot nào.
-
-Xem ví dụ đầy đủ trong [index.php](index.php).
