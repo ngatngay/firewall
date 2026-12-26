@@ -82,7 +82,7 @@ class Firewall
         }
 
         if ($_SESSION['___firewall_blocked'] == 'ok') {
-            require 'template/template-deny.php';
+            require __DIR__ . '/../template/deny.php';
             exit;
         } else {
             $_SESSION['___firewall_firewall_request_bcount']++;
@@ -91,7 +91,7 @@ class Firewall
                 $_SESSION['___firewall_blocked']               = 'ok';
                 $_SESSION['___firewall_firewall_request_wait'] = time() + 86400;
 
-                require 'template/template-deny.php';
+                require __DIR__ . '/../template/deny.php';
                 exit;
             }
         }
@@ -111,7 +111,7 @@ class Firewall
                     }
 
                     // echo "<center><b style='color:red'>Multiple Requests have been directly targeted our forum, as the result the current access is temporarily restricted for ".$seconds." second(s)</b></center>";
-                    require 'template/template-wait.php';
+                    require __DIR__ . '/../template/wait.php';
                     exit;
                 }
             }
@@ -160,11 +160,11 @@ class Firewall
                         $_SESSION['___shfirewall'] = 'ready';
                         header('Location: ' . $_POST['firewall_firewall']);
                     } else {
-                        require 'template/template-deny.php';
+                        require __DIR__ . '/../template/deny.php';
                         exit;
                     }
                 } else {
-                    require 'template/template-default.php';
+                    require __DIR__ . '/../template/default.php';
                     $_SESSION['___temp'] = 1;
                     exit;
                 }
