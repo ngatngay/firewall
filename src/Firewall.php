@@ -10,21 +10,21 @@ class Firewall
      *
      * @var array $config
      */
-    private $config = array();
+    private $config = [];
 
     /**
      * BOT cần bỏ qua
      *
      * @var string[] $excludes
      */
-    private $excludes = array();
+    private $excludes = [];
 
     public function __construct($config, $excludes = [])
     {
         $this->config = $config;
 
         if (empty($excludes)) {
-            $this->excludes = array(
+            $this->excludes = [
                 'Googlebot',
                 'msnbot',
                 'slurp',
@@ -43,7 +43,7 @@ class Firewall
                 'gzip(gfe) (via translate.google.com)',
                 'Mediapartners-Google',
                 'crawler@alexa.com'
-            );
+            ];
         } else {
             $this->excludes = $excludes;
         }
@@ -58,7 +58,7 @@ class Firewall
      *
      * @return bool
      */
-    private function checkCookie()
+    private function checkCookie(): bool
     {
         if (setcookie('___FIREWALL_Check', md5('___FIREWALL'), time() + 360)) {
             if (isset($_COOKIE['___FIREWALL_Check'])) {
@@ -69,11 +69,11 @@ class Firewall
         return false;
     }
 
-    private function check2ndLayer()
+    private function check2ndLayer(): void
     {
-        $_SESSION['___firewall_firewall_request_wait']   = $_SESSION['___firewall_firewall_request_wait'] ?? 0;
-        $_SESSION['___firewall_firewall_request_bcount'] = $_SESSION['___firewall_firewall_request_bcount'] ?? 0;
-        $_SESSION['___firewall_blocked']                 = $_SESSION['___firewall_blocked'] ?? false;
+        $_SESSION['___firewall_firewall_request_wait']   ??= 0;
+        $_SESSION['___firewall_firewall_request_bcount'] ??= 0;
+        $_SESSION['___firewall_blocked']                 ??= false;
 
         if ($_SESSION['___firewall_firewall_request_wait'] <= time()) {
             $_SESSION['___firewall_firewall_request_bcount'] = 0;
@@ -82,7 +82,7 @@ class Firewall
         }
 
         if ($_SESSION['___firewall_blocked'] == 'ok') {
-            require('template/template-deny.php');
+            require 'template/template-deny.php';
             exit;
         } else {
             $_SESSION['___firewall_firewall_request_bcount']++;
@@ -91,15 +91,15 @@ class Firewall
                 $_SESSION['___firewall_blocked']               = 'ok';
                 $_SESSION['___firewall_firewall_request_wait'] = time() + 86400;
 
-                require('template/template-deny.php');
+                require 'template/template-deny.php';
                 exit;
             }
         }
 
         if ($this->config['firewall_2nd_layer'] == 1) {
-            $_SESSION['___firewall_firewall_penalty_count']          = $_SESSION['___firewall_firewall_penalty_count'] ?? 0;
-            $_SESSION['___firewall_firewall_wait_time']              = $_SESSION['___firewall_firewall_wait_time'] ?? 0;
-            $_SESSION['___firewall_firewall_last_request_timestamp'] = $_SESSION['___firewall_firewall_last_request_timestamp'] ?? 0;
+            $_SESSION['___firewall_firewall_penalty_count']          ??= 0;
+            $_SESSION['___firewall_firewall_wait_time']              ??= 0;
+            $_SESSION['___firewall_firewall_last_request_timestamp'] ??= 0;
 
             if ($_SESSION['___firewall_firewall_penalty_count'] > $this->config['firewall_penalty_allow']) {
                 if ($_SESSION['___firewall_firewall_wait_time'] > time() - $this->config['firewall_wait_time']) {
@@ -111,13 +111,13 @@ class Firewall
                     }
 
                     // echo "<center><b style='color:red'>Multiple Requests have been directly targeted our forum, as the result the current access is temporarily restricted for ".$seconds." second(s)</b></center>";
-                    require('template/template-wait.php');
+                    require 'template/template-wait.php';
                     exit;
                 }
             }
 
             if ((time() - $_SESSION['___firewall_firewall_last_request_timestamp']) < 1) {
-                $_SESSION['___firewall_firewall_penalty_count'] = $_SESSION['___firewall_firewall_penalty_count'] + 1;
+                $_SESSION['___firewall_firewall_penalty_count'] += 1;
                 $_SESSION['___firewall_firewall_wait_time']     = time();
             }
 
@@ -129,7 +129,7 @@ class Firewall
         }
     }
 
-    private function run()
+    private function run(): void
     {
         // Loại trừ BOT
         $exclude    = 0;
@@ -143,10 +143,10 @@ class Firewall
 
         // Nếu không phải BOT
         if ($exclude == 0) {
-            self::check2ndLayer();
+            $this->check2ndLayer();
 
             if (empty($_SESSION['___shfirewall'])) {
-                if (!empty($_POST['firewall_firewall']) and !empty($_SESSION['___temp'])) {
+                if (!empty($_POST['firewall_firewall']) && !empty($_SESSION['___temp'])) {
                     $Domain_Allowed = 0;
                     $user_refer     = $_SERVER['HTTP_REFERER'] ?? '';
 
@@ -160,11 +160,11 @@ class Firewall
                         $_SESSION['___shfirewall'] = 'ready';
                         header('Location: ' . $_POST['firewall_firewall']);
                     } else {
-                        require('template/template-deny.php');
+                        require 'template/template-deny.php';
                         exit;
                     }
                 } else {
-                    require('template/template-default.php');
+                    require 'template/template-default.php';
                     $_SESSION['___temp'] = 1;
                     exit;
                 }

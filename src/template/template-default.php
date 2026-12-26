@@ -1,7 +1,7 @@
-<?php require('template-header.php'); ?>
+<?php require 'template-header.php'; ?>
 
         <form name="vtlai_firewall" id="firewall_form" method="post">
-        <input type="hidden" value="<?php echo $_SERVER['REQUEST_URI']; ?>" name="firewall_firewall">
+        <input type="hidden" value="<?= $_SERVER['REQUEST_URI'] ?>" name="firewall_firewall">
         <div class="knight"></div>
         <div class="dvbtn">
             <button class="btn btn-red" type="button" id="btnSubmit1" onclick="submitForm()">Bấm vào đây để tiếp tục</button>
@@ -31,4 +31,4 @@
             </div>
         </div>
 
-<?php require('template-footer.php'); ?>
+<?php require 'template-footer.php'; ?>
