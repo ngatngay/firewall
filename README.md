@@ -4,7 +4,7 @@ DQH Firewall Mod
 
 ## Yêu cầu
 
-- PHP 7.4+ (Chưa kiểm tra trên các phiên bản PHP khác :))
+- PHP 8.3+
 
 ## Cài đặt
 ```
@@ -14,7 +14,7 @@ composer require ngatngay/firewall-php:dev-main
 ## Sử dụng
 
 ```php
-new \NgatNgay\Firewall([
+new \Nightmare\Firewall([
     // Danh Sách Tên Miền Cho Phép POST (để domain của bạn)
     'firewall_domains'                 => [
         'buidoi.net',
