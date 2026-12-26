@@ -7,39 +7,56 @@ DQH Firewall Mod
 - PHP 8.3+
 
 ## Cài đặt
-```
+
+```bash
 composer require ngatngay/firewall-php:dev-main
 ```
 
 ## Sử dụng
 
+Thay các tên miền trong ví dụ bằng tên miền của bạn. Gọi `run()` trước khi gửi nội dung đến trình duyệt.
+
 ```php
-new \Nightmare\Firewall([
-    // Danh Sách Tên Miền Cho Phép POST (để domain của bạn)
-    'domains'                 => [
-        'buidoi.net',
-        'www.buidoi.net',
-        'localhost',
-        'ngatngay.gq'
-    ],
+<?php
 
-    // Luôn bật tường lửa 2 lớp: 1 - tắt: 0
-    '2nd_layer'               => 1,
+use Nightmare\Firewall;
 
-    // Thời gian đợi sau mỗi đợt request
-    'wait_time'               => 20,
+require __DIR__ . '/vendor/autoload.php';
 
-    // Số Request tối đa trong 1 đợt
-    'penalty_allow'           => 5,
+session_start();
 
-    // Giới hạn khóa IP nếu lượng request vượt qua số này trong 1 phút
-    'request_to_block_in_min' => 200,
-
-    // Thời gian đợi (ms)
-    'wait_allow'              => 3000
-]);
+$firewall = new Firewall();
+$firewall->set_domains(['example.com', 'www.example.com']);
+$firewall->run();
 ```
 
-## Demo
+**Khi nâng cấp từ phiên bản cũ**, thay mảng cấu hình truyền vào constructor bằng các lệnh `set_*()` và gọi `run()` sau khi cấu hình. Chỉ khởi tạo đối tượng sẽ không kích hoạt firewall.
 
-- index.php
+## Cấu hình
+
+Mỗi thuộc tính có một cặp `get_*()` và `set_*()`. Chỉ cần gọi setter cho các giá trị muốn thay đổi.
+
+| Thuộc tính | Kiểu | Mặc định | Ý nghĩa |
+| --- | --- | --- | --- |
+| `domains` | `array` | `[]` | Danh sách tên miền được phép gửi POST xác nhận. Cần đặt danh sách này để xác nhận thành công. |
+| `second_layer` | `bool` | `true` | Bật kiểm tra các request liên tiếp. Giới hạn theo phút vẫn áp dụng khi tắt. |
+| `wait_time` | `int` | `20` | Thời gian chờ khi vượt ngưỡng request liên tiếp, tính bằng giây. |
+| `penalty_allow` | `int` | `5` | Ngưỡng đếm request liên tiếp trước khi yêu cầu chờ. |
+| `request_to_block_in_min` | `int` | `200` | Số request trong một phút khiến phiên bị khóa trong 24 giờ. |
+| `wait_allow` | `int` | `3000` | Thời gian chờ trước khi gửi biểu mẫu xác nhận, tính bằng mili giây. |
+| `excludes` | `array` | Danh sách bot có sẵn | Các chuỗi User-Agent dùng để nhận diện bot được bỏ qua khi chưa có cookie kiểm tra. |
+
+Ví dụ thay đổi thời gian chờ và thêm một bot vào danh sách mặc định trước khi gọi `run()`.
+
+```php
+$firewall->set_wait_time(30);
+$wait_time = $firewall->get_wait_time();
+
+$excludes = $firewall->get_excludes();
+$excludes[] = 'ExampleBot';
+$firewall->set_excludes($excludes);
+```
+
+`set_excludes()` thay thế toàn bộ danh sách. Truyền `[]` để không loại trừ bot nào.
+
+Xem ví dụ đầy đủ trong [index.php](index.php).
