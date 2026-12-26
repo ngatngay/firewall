@@ -48,7 +48,7 @@ class Firewall
             $this->excludes = $excludes;
         }
 
-        $_SESSION['___firewall_wait_allow'] = $this->config['firewall_wait_allow'];
+        $_SESSION['___firewall_wait_allow'] = $this->config['wait_allow'];
         $this->run();
     }
 
@@ -87,7 +87,7 @@ class Firewall
         } else {
             $_SESSION['___firewall_firewall_request_bcount']++;
 
-            if ($_SESSION['___firewall_firewall_request_bcount'] == $this->config['firewall_request_to_block_in_min']) {
+            if ($_SESSION['___firewall_firewall_request_bcount'] == $this->config['request_to_block_in_min']) {
                 $_SESSION['___firewall_blocked']               = 'ok';
                 $_SESSION['___firewall_firewall_request_wait'] = time() + 86400;
 
@@ -96,14 +96,14 @@ class Firewall
             }
         }
 
-        if ($this->config['firewall_2nd_layer'] == 1) {
+        if ($this->config['2nd_layer'] == 1) {
             $_SESSION['___firewall_firewall_penalty_count']          ??= 0;
             $_SESSION['___firewall_firewall_wait_time']              ??= 0;
             $_SESSION['___firewall_firewall_last_request_timestamp'] ??= 0;
 
-            if ($_SESSION['___firewall_firewall_penalty_count'] > $this->config['firewall_penalty_allow']) {
-                if ($_SESSION['___firewall_firewall_wait_time'] > time() - $this->config['firewall_wait_time']) {
-                    $_SESSION['___firewall_seconds'] = $this->config['firewall_wait_time'] - (time() - $_SESSION['___firewall_firewall_wait_time']);
+            if ($_SESSION['___firewall_firewall_penalty_count'] > $this->config['penalty_allow']) {
+                if ($_SESSION['___firewall_firewall_wait_time'] > time() - $this->config['wait_time']) {
+                    $_SESSION['___firewall_seconds'] = $this->config['wait_time'] - (time() - $_SESSION['___firewall_firewall_wait_time']);
 
                     if ($_SESSION['___firewall_seconds'] < 2) {
                         $_SESSION['___firewall_firewall_penalty_count'] = 0;
@@ -150,7 +150,7 @@ class Firewall
                     $Domain_Allowed = 0;
                     $user_refer     = $_SERVER['HTTP_REFERER'] ?? '';
 
-                    foreach ($this->config['firewall_domains'] as $Domain) {
+                    foreach ($this->config['domains'] as $Domain) {
                         if (strpos($user_refer, $Domain) !== false) {
                             $Domain_Allowed++;
                         }
