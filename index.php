@@ -1,5 +1,8 @@
 <?php
 
+// for demo code, not run
+exit;
+
 require __DIR__ . '/vendor/autoload.php';
 
 session_start();
