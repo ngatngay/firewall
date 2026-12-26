@@ -1,6 +1,6 @@
 <?php
 
-namespace NgatNgay;
+namespace Nightmare;
 
 class Firewall
 {

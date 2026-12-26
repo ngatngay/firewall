@@ -7,7 +7,7 @@ require __DIR__ . '/vendor/autoload.php';
 
 session_start();
 
-new \NgatNgay\Firewall([
+new \Nightmare\Firewall([
     // Danh Sách Tên Miền Cho Phép POST (để domain của bạn)
     'firewall_domains'                 => [
         'buidoi.net',
