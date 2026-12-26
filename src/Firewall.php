@@ -4,7 +4,6 @@ namespace Nightmare;
 
 class Firewall
 {
-
     /**
      * Cấu hình ứng dụng
      *
@@ -52,7 +51,6 @@ class Firewall
         $this->run();
     }
 
-
     /**
      * Kiểm tra xem lưu được cookie hay không
      *
@@ -71,14 +69,14 @@ class Firewall
 
     private function check2ndLayer(): void
     {
-        $_SESSION['___firewall_firewall_request_wait']   ??= 0;
+        $_SESSION['___firewall_firewall_request_wait'] ??= 0;
         $_SESSION['___firewall_firewall_request_bcount'] ??= 0;
-        $_SESSION['___firewall_blocked']                 ??= false;
+        $_SESSION['___firewall_blocked'] ??= false;
 
         if ($_SESSION['___firewall_firewall_request_wait'] <= time()) {
             $_SESSION['___firewall_firewall_request_bcount'] = 0;
-            $_SESSION['___firewall_firewall_request_wait']   = time() + 60;
-            $_SESSION['___firewall_blocked']                 = '';
+            $_SESSION['___firewall_firewall_request_wait'] = time() + 60;
+            $_SESSION['___firewall_blocked'] = '';
         }
 
         if ($_SESSION['___firewall_blocked'] == 'ok') {
@@ -88,7 +86,7 @@ class Firewall
             $_SESSION['___firewall_firewall_request_bcount']++;
 
             if ($_SESSION['___firewall_firewall_request_bcount'] == $this->config['request_to_block_in_min']) {
-                $_SESSION['___firewall_blocked']               = 'ok';
+                $_SESSION['___firewall_blocked'] = 'ok';
                 $_SESSION['___firewall_firewall_request_wait'] = time() + 86400;
 
                 require __DIR__ . '/../template/deny.php';
@@ -97,20 +95,23 @@ class Firewall
         }
 
         if ($this->config['2nd_layer'] == 1) {
-            $_SESSION['___firewall_firewall_penalty_count']          ??= 0;
-            $_SESSION['___firewall_firewall_wait_time']              ??= 0;
+            $_SESSION['___firewall_firewall_penalty_count'] ??= 0;
+            $_SESSION['___firewall_firewall_wait_time'] ??= 0;
             $_SESSION['___firewall_firewall_last_request_timestamp'] ??= 0;
 
             if ($_SESSION['___firewall_firewall_penalty_count'] > $this->config['penalty_allow']) {
                 if ($_SESSION['___firewall_firewall_wait_time'] > time() - $this->config['wait_time']) {
-                    $_SESSION['___firewall_seconds'] = $this->config['wait_time'] - (time() - $_SESSION['___firewall_firewall_wait_time']);
+                    $_SESSION['___firewall_seconds'] = $this->config['wait_time']
+                        - (time() - $_SESSION['___firewall_firewall_wait_time']);
 
                     if ($_SESSION['___firewall_seconds'] < 2) {
                         $_SESSION['___firewall_firewall_penalty_count'] = 0;
                         unset($_SESSION['___shfirewall']);
                     }
 
-                    // echo "<center><b style='color:red'>Multiple Requests have been directly targeted our forum, as the result the current access is temporarily restricted for ".$seconds." second(s)</b></center>";
+                    // echo "<center><b style='color:red'>Multiple Requests have been directly targeted our forum, "
+                    //     . "as the result the current access is temporarily restricted for " . $seconds
+                    //     . " second(s)</b></center>";
                     require __DIR__ . '/../template/wait.php';
                     exit;
                 }
@@ -118,7 +119,7 @@ class Firewall
 
             if ((time() - $_SESSION['___firewall_firewall_last_request_timestamp']) < 1) {
                 $_SESSION['___firewall_firewall_penalty_count'] += 1;
-                $_SESSION['___firewall_firewall_wait_time']     = time();
+                $_SESSION['___firewall_firewall_wait_time'] = time();
             }
 
             if ((time() - $_SESSION['___firewall_firewall_last_request_timestamp']) > 2) {
@@ -132,7 +133,7 @@ class Firewall
     private function run(): void
     {
         // Loại trừ BOT
-        $exclude    = 0;
+        $exclude = 0;
         $user_agent = $_SERVER['HTTP_USER_AGENT'];
 
         foreach ($this->excludes as $Agent) {
@@ -148,7 +149,7 @@ class Firewall
             if (empty($_SESSION['___shfirewall'])) {
                 if (!empty($_POST['firewall_firewall']) && !empty($_SESSION['___temp'])) {
                     $Domain_Allowed = 0;
-                    $user_refer     = $_SERVER['HTTP_REFERER'] ?? '';
+                    $user_refer = $_SERVER['HTTP_REFERER'] ?? '';
 
                     foreach ($this->config['domains'] as $Domain) {
                         if (strpos($user_refer, $Domain) !== false) {
