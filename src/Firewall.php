@@ -48,7 +48,7 @@ class Firewall
             $this->excludes = $excludes;
         }
 
-        $_SESSION['___firewall_wait_allow'] = $this->config['wait_allow'];
+        $_SESSION['__nightmare_firewall_wait_allow'] = $this->config['wait_allow'];
         $this->run();
     }
 
@@ -71,25 +71,25 @@ class Firewall
 
     private function check2ndLayer(): void
     {
-        $_SESSION['___firewall_firewall_request_wait']   ??= 0;
-        $_SESSION['___firewall_firewall_request_bcount'] ??= 0;
-        $_SESSION['___firewall_blocked']                 ??= false;
+        $_SESSION['__nightmare_firewall_request_wait']   ??= 0;
+        $_SESSION['__nightmare_firewall_request_bcount'] ??= 0;
+        $_SESSION['__nightmare_firewall_blocked']        ??= false;
 
-        if ($_SESSION['___firewall_firewall_request_wait'] <= time()) {
-            $_SESSION['___firewall_firewall_request_bcount'] = 0;
-            $_SESSION['___firewall_firewall_request_wait']   = time() + 60;
-            $_SESSION['___firewall_blocked']                 = '';
+        if ($_SESSION['__nightmare_firewall_request_wait'] <= time()) {
+            $_SESSION['__nightmare_firewall_request_bcount'] = 0;
+            $_SESSION['__nightmare_firewall_request_wait']   = time() + 60;
+            $_SESSION['__nightmare_firewall_blocked']        = '';
         }
 
-        if ($_SESSION['___firewall_blocked'] == 'ok') {
+        if ($_SESSION['__nightmare_firewall_blocked'] == 'ok') {
             require __DIR__ . '/../template/deny.php';
             exit;
         } else {
-            $_SESSION['___firewall_firewall_request_bcount']++;
+            $_SESSION['__nightmare_firewall_request_bcount']++;
 
-            if ($_SESSION['___firewall_firewall_request_bcount'] == $this->config['request_to_block_in_min']) {
-                $_SESSION['___firewall_blocked']               = 'ok';
-                $_SESSION['___firewall_firewall_request_wait'] = time() + 86400;
+            if ($_SESSION['__nightmare_firewall_request_bcount'] == $this->config['request_to_block_in_min']) {
+                $_SESSION['__nightmare_firewall_blocked']      = 'ok';
+                $_SESSION['__nightmare_firewall_request_wait'] = time() + 86400;
 
                 require __DIR__ . '/../template/deny.php';
                 exit;
@@ -97,17 +97,17 @@ class Firewall
         }
 
         if ($this->config['2nd_layer'] == 1) {
-            $_SESSION['___firewall_firewall_penalty_count']          ??= 0;
-            $_SESSION['___firewall_firewall_wait_time']              ??= 0;
-            $_SESSION['___firewall_firewall_last_request_timestamp'] ??= 0;
+            $_SESSION['__nightmare_firewall_penalty_count']          ??= 0;
+            $_SESSION['__nightmare_firewall_wait_time']              ??= 0;
+            $_SESSION['__nightmare_firewall_last_request_timestamp'] ??= 0;
 
-            if ($_SESSION['___firewall_firewall_penalty_count'] > $this->config['penalty_allow']) {
-                if ($_SESSION['___firewall_firewall_wait_time'] > time() - $this->config['wait_time']) {
-                    $_SESSION['___firewall_seconds'] = $this->config['wait_time'] - (time() - $_SESSION['___firewall_firewall_wait_time']);
+            if ($_SESSION['__nightmare_firewall_penalty_count'] > $this->config['penalty_allow']) {
+                if ($_SESSION['__nightmare_firewall_wait_time'] > time() - $this->config['wait_time']) {
+                    $_SESSION['__nightmare_firewall_seconds'] = $this->config['wait_time'] - (time() - $_SESSION['__nightmare_firewall_wait_time']);
 
-                    if ($_SESSION['___firewall_seconds'] < 2) {
-                        $_SESSION['___firewall_firewall_penalty_count'] = 0;
-                        unset($_SESSION['___shfirewall']);
+                    if ($_SESSION['__nightmare_firewall_seconds'] < 2) {
+                        $_SESSION['__nightmare_firewall_penalty_count'] = 0;
+                        unset($_SESSION['__nightmare_firewall_ready']);
                     }
 
                     // echo "<center><b style='color:red'>Multiple Requests have been directly targeted our forum, as the result the current access is temporarily restricted for ".$seconds." second(s)</b></center>";
@@ -116,16 +116,16 @@ class Firewall
                 }
             }
 
-            if ((time() - $_SESSION['___firewall_firewall_last_request_timestamp']) < 1) {
-                $_SESSION['___firewall_firewall_penalty_count'] += 1;
-                $_SESSION['___firewall_firewall_wait_time']     = time();
+            if ((time() - $_SESSION['__nightmare_firewall_last_request_timestamp']) < 1) {
+                $_SESSION['__nightmare_firewall_penalty_count'] += 1;
+                $_SESSION['__nightmare_firewall_wait_time']     = time();
             }
 
-            if ((time() - $_SESSION['___firewall_firewall_last_request_timestamp']) > 2) {
-                $_SESSION['___firewall_firewall_penalty_count'] = 0;
+            if ((time() - $_SESSION['__nightmare_firewall_last_request_timestamp']) > 2) {
+                $_SESSION['__nightmare_firewall_penalty_count'] = 0;
             }
 
-            $_SESSION['___firewall_firewall_last_request_timestamp'] = time();
+            $_SESSION['__nightmare_firewall_last_request_timestamp'] = time();
         }
     }
 
@@ -145,8 +145,8 @@ class Firewall
         if ($exclude == 0) {
             $this->check2ndLayer();
 
-            if (empty($_SESSION['___shfirewall'])) {
-                if (!empty($_POST['firewall_firewall']) && !empty($_SESSION['___temp'])) {
+            if (empty($_SESSION['__nightmare_firewall_ready'])) {
+                if (!empty($_POST['firewall_firewall']) && !empty($_SESSION['__nightmare_firewall_temp'])) {
                     $Domain_Allowed = 0;
                     $user_refer     = $_SERVER['HTTP_REFERER'] ?? '';
 
@@ -157,7 +157,7 @@ class Firewall
                     }
 
                     if ($Domain_Allowed > 0) {
-                        $_SESSION['___shfirewall'] = 'ready';
+                        $_SESSION['__nightmare_firewall_ready'] = 'ready';
                         header('Location: ' . $_POST['firewall_firewall']);
                     } else {
                         require __DIR__ . '/../template/deny.php';
@@ -165,7 +165,7 @@ class Firewall
                     }
                 } else {
                     require __DIR__ . '/../template/default.php';
-                    $_SESSION['___temp'] = 1;
+                    $_SESSION['__nightmare_firewall_temp'] = 1;
                     exit;
                 }
             }
