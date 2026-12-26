@@ -1,4 +1,4 @@
-<?php require 'template-header.php'; ?>
+<?php require __DIR__ . '/header.php'; ?>
 
         <form name="vtlai_firewall" id="firewall_form" method="post">
         <input type="hidden" value="<?= $_SERVER['REQUEST_URI'] ?>" name="firewall_firewall">
@@ -31,4 +31,4 @@
             </div>
         </div>
 
-<?php require 'template-footer.php'; ?>
+<?php require __DIR__ . '/footer.php'; ?>
