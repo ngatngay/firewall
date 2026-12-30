@@ -1,5 +1,5 @@
 {
-  "name": "ngatngay/firewall-php",
+  "name": "ngatngay/php-firewall",
   "description": "Simple Antiflood",
   "minimum-stability": "stable",
   "license": "MIT",
