@@ -4,7 +4,7 @@ DQH Firewall Mod
 
 ## Yêu cầu
 
-- PHP 8.3+
+- PHP 8.1+
 
 ## Cài đặt
 
