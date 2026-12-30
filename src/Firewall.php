@@ -1,6 +1,6 @@
 <?php
 
-namespace Nightmare;
+namespace LinhLung;
 
 class Firewall
 {

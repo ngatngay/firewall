@@ -9,7 +9,7 @@ DQH Firewall Mod
 ## Cài đặt
 
 ```bash
-composer require ngatngay/firewall-php:dev-main
+composer require ngatngay/php-firewall
 ```
 
 ## Sử dụng
@@ -19,7 +19,7 @@ Thay các tên miền trong ví dụ bằng tên miền của bạn. Gọi `run(
 ```php
 <?php
 
-use Nightmare\Firewall;
+use LinhLung\Firewall;
 
 require __DIR__ . '/vendor/autoload.php';
 
