@@ -122,25 +122,25 @@ class Firewall
 
     private function check_second_layer(): void
     {
-        $_SESSION['__nightmare_firewall_request_wait']   ??= 0;
-        $_SESSION['__nightmare_firewall_request_bcount'] ??= 0;
-        $_SESSION['__nightmare_firewall_blocked']        ??= false;
+        $_SESSION['__linhlung_firewall_request_wait']   ??= 0;
+        $_SESSION['__linhlung_firewall_request_bcount'] ??= 0;
+        $_SESSION['__linhlung_firewall_blocked']        ??= false;
 
-        if ($_SESSION['__nightmare_firewall_request_wait'] <= time()) {
-            $_SESSION['__nightmare_firewall_request_bcount'] = 0;
-            $_SESSION['__nightmare_firewall_request_wait']   = time() + 60;
-            $_SESSION['__nightmare_firewall_blocked']        = '';
+        if ($_SESSION['__linhlung_firewall_request_wait'] <= time()) {
+            $_SESSION['__linhlung_firewall_request_bcount'] = 0;
+            $_SESSION['__linhlung_firewall_request_wait']   = time() + 60;
+            $_SESSION['__linhlung_firewall_blocked']        = '';
         }
 
-        if ($_SESSION['__nightmare_firewall_blocked'] == 'ok') {
+        if ($_SESSION['__linhlung_firewall_blocked'] == 'ok') {
             require __DIR__ . '/../template/deny.php';
             exit;
         } else {
-            $_SESSION['__nightmare_firewall_request_bcount']++;
+            $_SESSION['__linhlung_firewall_request_bcount']++;
 
-            if ($_SESSION['__nightmare_firewall_request_bcount'] == $this->request_to_block_in_min) {
-                $_SESSION['__nightmare_firewall_blocked']      = 'ok';
-                $_SESSION['__nightmare_firewall_request_wait'] = time() + 86400;
+            if ($_SESSION['__linhlung_firewall_request_bcount'] == $this->request_to_block_in_min) {
+                $_SESSION['__linhlung_firewall_blocked']      = 'ok';
+                $_SESSION['__linhlung_firewall_request_wait'] = time() + 86400;
 
                 require __DIR__ . '/../template/deny.php';
                 exit;
@@ -148,18 +148,18 @@ class Firewall
         }
 
         if ($this->second_layer) {
-            $_SESSION['__nightmare_firewall_penalty_count']          ??= 0;
-            $_SESSION['__nightmare_firewall_wait_time']              ??= 0;
-            $_SESSION['__nightmare_firewall_last_request_timestamp'] ??= 0;
+            $_SESSION['__linhlung_firewall_penalty_count']          ??= 0;
+            $_SESSION['__linhlung_firewall_wait_time']              ??= 0;
+            $_SESSION['__linhlung_firewall_last_request_timestamp'] ??= 0;
 
-            if ($_SESSION['__nightmare_firewall_penalty_count'] > $this->penalty_allow) {
-                if ($_SESSION['__nightmare_firewall_wait_time'] > time() - $this->wait_time) {
-                    $_SESSION['__nightmare_firewall_seconds'] = $this->wait_time
-                        - (time() - $_SESSION['__nightmare_firewall_wait_time']);
+            if ($_SESSION['__linhlung_firewall_penalty_count'] > $this->penalty_allow) {
+                if ($_SESSION['__linhlung_firewall_wait_time'] > time() - $this->wait_time) {
+                    $_SESSION['__linhlung_firewall_seconds'] = $this->wait_time
+                        - (time() - $_SESSION['__linhlung_firewall_wait_time']);
 
-                    if ($_SESSION['__nightmare_firewall_seconds'] < 2) {
-                        $_SESSION['__nightmare_firewall_penalty_count'] = 0;
-                        unset($_SESSION['__nightmare_firewall_ready']);
+                    if ($_SESSION['__linhlung_firewall_seconds'] < 2) {
+                        $_SESSION['__linhlung_firewall_penalty_count'] = 0;
+                        unset($_SESSION['__linhlung_firewall_ready']);
                     }
 
                     // echo "<center><b style='color:red'>Multiple Requests have been directly targeted our forum, as the result the current access is temporarily restricted for ".$seconds." second(s)</b></center>";
@@ -168,22 +168,22 @@ class Firewall
                 }
             }
 
-            if ((time() - $_SESSION['__nightmare_firewall_last_request_timestamp']) < 1) {
-                $_SESSION['__nightmare_firewall_penalty_count'] += 1;
-                $_SESSION['__nightmare_firewall_wait_time']     = time();
+            if ((time() - $_SESSION['__linhlung_firewall_last_request_timestamp']) < 1) {
+                $_SESSION['__linhlung_firewall_penalty_count'] += 1;
+                $_SESSION['__linhlung_firewall_wait_time']     = time();
             }
 
-            if ((time() - $_SESSION['__nightmare_firewall_last_request_timestamp']) > 2) {
-                $_SESSION['__nightmare_firewall_penalty_count'] = 0;
+            if ((time() - $_SESSION['__linhlung_firewall_last_request_timestamp']) > 2) {
+                $_SESSION['__linhlung_firewall_penalty_count'] = 0;
             }
 
-            $_SESSION['__nightmare_firewall_last_request_timestamp'] = time();
+            $_SESSION['__linhlung_firewall_last_request_timestamp'] = time();
         }
     }
 
     public function run(): void
     {
-        $_SESSION['__nightmare_firewall_wait_allow'] = $this->wait_allow;
+        $_SESSION['__linhlung_firewall_wait_allow'] = $this->wait_allow;
 
         // Loại trừ BOT
         $exclude    = 0;
@@ -199,8 +199,8 @@ class Firewall
         if ($exclude == 0) {
             $this->check_second_layer();
 
-            if (empty($_SESSION['__nightmare_firewall_ready'])) {
-                if (!empty($_POST['firewall_firewall']) && !empty($_SESSION['__nightmare_firewall_temp'])) {
+            if (empty($_SESSION['__linhlung_firewall_ready'])) {
+                if (!empty($_POST['firewall_firewall']) && !empty($_SESSION['__linhlung_firewall_temp'])) {
                     $domain_allowed = 0;
                     $user_refer     = $_SERVER['HTTP_REFERER'] ?? '';
 
@@ -211,7 +211,7 @@ class Firewall
                     }
 
                     if ($domain_allowed > 0) {
-                        $_SESSION['__nightmare_firewall_ready'] = 'ready';
+                        $_SESSION['__linhlung_firewall_ready'] = 'ready';
                         header('Location: ' . $_POST['firewall_firewall']);
                     } else {
                         require __DIR__ . '/../template/deny.php';
@@ -219,7 +219,7 @@ class Firewall
                     }
                 } else {
                     require __DIR__ . '/../template/default.php';
-                    $_SESSION['__nightmare_firewall_temp'] = 1;
+                    $_SESSION['__linhlung_firewall_temp'] = 1;
                     exit;
                 }
             }

@@ -275,7 +275,7 @@ function submitForm() {
 
     setTimeout(function () {
         document.getElementById("firewall_form").submit();
-    }, <?= $_SESSION['__nightmare_firewall_wait_allow'] ?>);
+    }, <?= $_SESSION['__linhlung_firewall_wait_allow'] ?>);
 }
 </script>
 </head>
